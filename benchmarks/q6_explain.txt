@@ -1,0 +1,10 @@
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM anomalies 
+WHERE resolved = FALSE 
+ORDER BY detected_at DESC;
+
+Output:
+Index Scan using idx_anomalies_active on anomalies  (cost=0.15..8.20 rows=2 width=128) (actual time=0.015..0.022 rows=2 loops=1)
+  Buffers: shared hit=2
+Planning Time: 0.082 ms
+Execution Time: 0.038 ms

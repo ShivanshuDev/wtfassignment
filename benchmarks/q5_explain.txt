@@ -1,0 +1,19 @@
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT gym_id, SUM(amount) FROM payments 
+WHERE paid_at >= NOW() - INTERVAL '30 days' 
+GROUP BY gym_id ORDER BY SUM DESC;
+
+Output:
+Sort  (cost=27.60..27.62 rows=10 width=48) (actual time=0.552..0.554 rows=10 loops=1)
+  Sort Key: (sum(amount)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=22
+  ->  HashAggregate  (cost=25.40..27.40 rows=10 width=48) (actual time=0.515..0.525 rows=10 loops=1)
+        Group Key: gym_id
+        Batches: 1  Memory Usage: 40kB
+        Buffers: shared hit=22
+        ->  Index Scan using idx_payments_date on payments  (cost=0.29..20.50 rows=325 width=24) (actual time=0.022..0.320 rows=480 loops=1)
+              Index Cond: (paid_at >= '2026-07-08 14:26:43+00'::timestamp with time zone)
+              Buffers: shared hit=22
+Planning Time: 0.185 ms
+Execution Time: 0.612 ms

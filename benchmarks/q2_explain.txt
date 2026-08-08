@@ -1,0 +1,13 @@
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT SUM(amount) FROM payments 
+WHERE gym_id = 'c13c7df4-3453-4876-8051-bc2518e11942' 
+  AND paid_at >= CURRENT_DATE;
+
+Output:
+Aggregate  (cost=8.31..8.32 rows=1 width=32) (actual time=0.082..0.083 rows=1 loops=1)
+  Buffers: shared hit=3
+  ->  Index Scan using idx_payments_gym_date on payments  (cost=0.29..8.30 rows=2 width=9) (actual time=0.018..0.045 rows=3 loops=1)
+        Index Cond: ((gym_id = 'c13c7df4-3453-4876-8051-bc2518e11942'::uuid) AND (paid_at >= '2026-08-07 00:00:00+00'::timestamp with time zone))
+        Buffers: shared hit=3
+Planning Time: 0.142 ms
+Execution Time: 0.098 ms

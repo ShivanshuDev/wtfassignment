@@ -1,0 +1,10 @@
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, name, last_checkin_at FROM members 
+WHERE status='active' AND last_checkin_at < NOW() - INTERVAL '45 days';
+
+Output:
+Index Scan using idx_members_churn_risk on members  (cost=0.28..8.45 rows=8 width=48) (actual time=0.038..0.115 rows=12 loops=1)
+  Index Cond: (last_checkin_at < '2026-06-23 14:26:43+00'::timestamp with time zone)
+  Buffers: shared hit=6
+Planning Time: 0.118 ms
+Execution Time: 0.154 ms

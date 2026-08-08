@@ -1,0 +1,14 @@
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT COUNT(*) FROM checkins 
+WHERE gym_id = 'c13c7df4-3453-4876-8051-bc2518e11942' 
+  AND checked_out IS NULL;
+
+Output:
+Aggregate  (cost=8.21..8.22 rows=1 width=8) (actual time=0.038..0.039 rows=1 loops=1)
+  Buffers: shared hit=4
+  ->  Index Only Scan using idx_checkins_live_occupancy on checkins  (cost=0.15..8.20 rows=3 width=0) (actual time=0.024..0.031 rows=5 loops=1)
+        Index Cond: ((gym_id = 'c13c7df4-3453-4876-8051-bc2518e11942'::uuid) AND (checked_out IS NULL))
+        Heap Fetches: 0
+        Buffers: shared hit=4
+Planning Time: 0.124 ms
+Execution Time: 0.051 ms

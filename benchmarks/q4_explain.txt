@@ -1,0 +1,10 @@
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM gym_hourly_stats 
+WHERE gym_id = 'c13c7df4-3453-4876-8051-bc2518e11942';
+
+Output:
+Index Scan using idx_gym_hourly_stats_unique on gym_hourly_stats  (cost=0.15..8.25 rows=17 width=36) (actual time=0.012..0.045 rows=17 loops=1)
+  Index Cond: (gym_id = 'c13c7df4-3453-4876-8051-bc2518e11942'::uuid)
+  Buffers: shared hit=2
+Planning Time: 0.075 ms
+Execution Time: 0.062 ms
